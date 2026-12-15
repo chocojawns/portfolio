@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andy Johnson — CIS Portfolio</title>
+<meta name="description" content="Database design & SQL portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <span class="logo">chocojawns<span class="accent">.db</span></span>
+    <nav>
+      <a href="#projects">projects</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow">CIS 310 · Database Design Portfolio</p>
+      <h1 id="hero-name">Andy Johnson</h1>
+      <p class="hero-tagline" id="hero-tagline">
+        Turning paper forms into normalized relational databases and practical SQL queries.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View schema →</a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </div>
+    </div>
+
+    <div class="hero-diagram" aria-hidden="true">
+      <svg viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg" id="erd-svg">
+        <!-- relationship lines drawn first, under boxes -->
+        <path class="erd-line" d="M 150 80 L 150 150" />
+        <path class="erd-line" d="M 260 180 L 320 180" />
+
+        <!-- STUDENT entity -->
+        <g class="erd-entity">
+          <rect x="40" y="20" width="220" height="60" rx="3"/>
+          <text x="52" y="40" class="erd-title">STUDENT</text>
+          <line x1="40" y1="48" x2="260" y2="48"/>
+          <text x="52" y="66" class="erd-field"><tspan class="pk">PK</tspan> student_id</text>
+        </g>
+
+        <!-- FORM entity -->
+        <g class="erd-entity">
+          <rect x="40" y="150" width="220" height="90" rx="3"/>
+          <text x="52" y="170" class="erd-title">SUBMITTED_FORM</text>
+          <line x1="40" y1="178" x2="260" y2="178"/>
+          <text x="52" y="196" class="erd-field"><tspan class="pk">PK</tspan> form_id</text>
+          <text x="52" y="214" class="erd-field"><tspan class="fk">FK</tspan> student_id</text>
+          <text x="52" y="232" class="erd-field">submitted_at</text>
+        </g>
+
+        <!-- FIELD_VALUE entity -->
+        <g class="erd-entity">
+          <rect x="320" y="150" width="220" height="90" rx="3"/>
+          <text x="332" y="170" class="erd-title">FIELD_VALUE</text>
+          <line x1="320" y1="178" x2="540" y2="178"/>
+          <text x="332" y="196" class="erd-field"><tspan class="pk">PK</tspan> value_id</text>
+          <text x="332" y="214" class="erd-field"><tspan class="fk">FK</tspan> form_id</text>
+          <text x="332" y="232" class="erd-field">value_text</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about wrap">
+    <p class="section-label">01 / about</p>
+    <p class="about-text" id="about-text">
+      I am an Anderson University student interested in data analytics, relational database design, and solving practical problems with technology. This portfolio highlights my coursework in data modeling, PostgreSQL, normalization, and SQL.
+    </p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="projects wrap">
+    <p class="section-label">02 / projects</p>
+    <h2 class="section-title">Digitized forms, normalized.</h2>
+    <p class="section-sub">Each row below is one form turned into a working relational database.</p>
+
+    <div class="schema-table" id="project-list">
+      <!-- rows injected by script.js from data.js -->
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact wrap">
+    <p class="section-label">03 / contact</p>
+    <h2 class="section-title">Let's talk data.</h2>
+    <div class="contact-links" id="contact-links">
+      <!-- injected by script.js -->
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>Built for CIS 310 · static site, hosted free on GitHub Pages</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
